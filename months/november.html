@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>November ♡ Our 2026</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #fff0f5, #fce1eb, #fff7f9);
+            color: #765363;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 75px 20px 45px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #bd8299;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 9vw, 76px);
+            font-weight: 400;
+            color: #ad6681;
+        }
+
+        .subtitle {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #a77b8d;
+            letter-spacing: 1px;
+        }
+
+        .heart {
+            color: #d88ba8;
+            font-size: 25px;
+            margin-top: 20px;
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 50px;
+            line-height: 2;
+            font-size: 15px;
+            color: #896b79;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 65px;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.75);
+            padding: 12px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(180, 110, 140, 0.08);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(180, 110, 140, 0.15);
+        }
+
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .caption {
+            text-align: center;
+            padding: 15px 5px 7px;
+            font-size: 13px;
+            color: #a47789;
+        }
+
+        .story {
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 22px;
+            padding: 38px 35px;
+            text-align: center;
+            margin-bottom: 45px;
+            box-shadow: 0 8px 25px rgba(180, 110, 140, 0.06);
+        }
+
+        .story h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 400;
+            color: #ad6681;
+            margin-bottom: 20px;
+        }
+
+        .story p {
+            font-size: 14px;
+            line-height: 2;
+            color: #896b79;
+        }
+
+        .quote {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 21px;
+            color: #b77b94;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 0 auto 55px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 55px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: #a76580;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .navigation a:hover {
+            background: #f5d6e2;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px 35px;
+            font-size: 12px;
+            color: #b58b9c;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(45, 25, 35, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 700px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+                max-width: 390px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .photo-card img {
+                aspect-ratio: 4 / 3;
+            }
+
+            .story {
+                padding: 30px 22px;
+            }
+
+            .navigation {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="eyebrow">A little chapter of us</div>
+            <h1>November ♡</h1>
+            <div class="subtitle">Our memories in 2026</div>
+            <div class="heart">♡</div>
+        </header>
+
+        <section class="intro">
+            November menjadi satu lagi halaman kecil dalam cerita kita.
+            Waktu terus berjalan, tetapi ada banyak kenangan yang ingin
+            tetap kusimpan. Hal-hal sederhana, tawa, dan kebersamaan
+            yang membuat perjalanan ini semakin berarti.
+        </section>
+
+        <section class="photo-grid">
+
+            <div class="photo-card" onclick="openPhoto(this.querySelector('img').src)">
+                <img src="../asset/images/2026/november-1.jpg" alt="Our November memory 1">
+                <div class="caption">A little moment to remember ♡</div>
+            </div>
+
+            <div class="photo-card" onclick="openPhoto(this.querySelector('img').src)">
+                <img src="../asset/images/2026/november-3.jpg" alt="Our November memory 2">
+                <div class="caption">Another beautiful memory ♡</div>
+            </div>
+
+            <div class="photo-card" onclick="openPhoto(this.querySelector('img').src)">
+                <img src="../asset/images/2026/november-2.jpg" alt="Our November memory 3">
+                <div class="caption">Just us, being us ♡</div>
+            </div>
+
+        </section>
+
+        <section class="story">
+            <h2>Dear November,</h2>
+
+            <p>
+                Rasanya menyenangkan bisa terus melewati hari-hari
+                bersamamu. Setiap bulan punya ceritanya sendiri,
+                dan November pun punya tempat khusus dalam perjalanan kita.
+                <br><br>
+                Aku mungkin tidak bisa mengingat setiap detailnya nanti,
+                tetapi aku berharap foto-foto dan tulisan kecil ini
+                bisa membantuku mengingat betapa berharganya waktu
+                yang pernah kita habiskan bersama.
+                <br><br>
+                Terima kasih sudah menjadi bagian dari cerita ini. ♡
+            </p>
+        </section>
+
+        <div class="quote">
+            "Every little moment with you becomes a memory worth keeping."
+        </div>
+
+        <nav class="navigation">
+            <a href="october.html">← October</a>
+            <a href="../our-2026.html">All Memories ♡</a>
+            <a href="december.html">December →</a>
+        </nav>
+
+        <footer>
+            Made with love, just for you ♡
+            <br>
+            Our little story — 2026
+        </footer>
+
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="closePhoto()">
+        <span class="close">&times;</span>
+        <img id="lightbox-img" src="" alt="Our memory">
+    </div>
+
+    <script>
+        function openPhoto(src) {
+            document.getElementById("lightbox-img").src = src;
+            document.getElementById("lightbox").classList.add("active");
+        }
+
+        function closePhoto() {
+            document.getElementById("lightbox").classList.remove("active");
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closePhoto();
+            }
+        });
+    </script>
+
+</body>
+</html>

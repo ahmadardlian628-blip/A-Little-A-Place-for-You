@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For You ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: #765363;
+            background: linear-gradient(135deg, #fff0f5, #fce1eb, #fff7f9);
+            overflow-x: hidden;
+        }
+
+        .hearts {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            color: rgba(204, 119, 153, 0.35);
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-110vh) rotate(40deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 850px;
+            margin: auto;
+            padding-bottom: 50px;
+        }
+
+        header {
+            text-align: center;
+            padding: 65px 15px 35px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #bd8299;
+            margin-bottom: 15px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 8vw, 65px);
+            font-weight: 400;
+            color: #ad6681;
+        }
+
+        header p {
+            margin-top: 13px;
+            font-size: 14px;
+            color: #a77b8d;
+        }
+
+        .envelope-section {
+            text-align: center;
+            margin: 20px auto 35px;
+        }
+
+        .envelope {
+            width: 170px;
+            height: 120px;
+            margin: auto;
+            position: relative;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .envelope:hover {
+            transform: translateY(-8px);
+        }
+
+        .envelope-body {
+            position: absolute;
+            inset: 0;
+            background: #f3c9d8;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(160, 90, 120, 0.15);
+            overflow: hidden;
+        }
+
+        .envelope-body::before,
+        .envelope-body::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            z-index: 2;
+        }
+
+        .envelope-body::before {
+            left: 0;
+            border-width: 60px 85px 0 0;
+            border-color: transparent #e9b5c8 transparent transparent;
+        }
+
+        .envelope-body::after {
+            right: 0;
+            border-width: 60px 0 0 85px;
+            border-color: transparent transparent transparent #e9b5c8;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 85px solid transparent;
+            border-right: 85px solid transparent;
+            border-top: 65px solid #dfabc0;
+            transform-origin: top;
+            transition: 0.5s;
+            z-index: 3;
+        }
+
+        .seal {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #c87998;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            top: 43px;
+            left: 68px;
+            z-index: 4;
+            font-size: 17px;
+            box-shadow: 0 3px 8px rgba(100, 50, 70, 0.15);
+        }
+
+        .envelope.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-hint {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #b17b91;
+            letter-spacing: 1px;
+        }
+
+        .letter-paper {
+            background: #fffaf5;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 55px 60px;
+            border-radius: 5px;
+            box-shadow: 0 15px 45px rgba(160, 90, 120, 0.12);
+            position: relative;
+            line-height: 2;
+            display: none;
+            animation: appear 1s ease forwards;
+        }
+
+        .letter-paper.show {
+            display: block;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-paper::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #f0dce2;
+            pointer-events: none;
+        }
+
+        .letter-date {
+            text-align: right;
+            font-size: 12px;
+            color: #b18b98;
+            margin-bottom: 35px;
+        }
+
+        .letter-paper h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 34px;
+            font-weight: 500;
+            color: #b36f89;
+            margin-bottom: 25px;
+        }
+
+        .letter-content {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            line-height: 1.8;
+            color: #795968;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            margin-top: 35px;
+            text-align: right;
+            font-family: 'Caveat', cursive;
+            font-size: 25px;
+            color: #b36f89;
+            line-height: 1.6;
+        }
+
+        .letter-bottom {
+            text-align: center;
+            margin-top: 40px;
+            color: #d28da8;
+            font-size: 20px;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 45px auto 0;
+            padding: 13px 25px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 30px;
+            text-decoration: none;
+            color: #a76580;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #f5d6e2;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            font-size: 12px;
+            color: #b58b9c;
+        }
+
+        @media (max-width: 600px) {
+            .letter-paper {
+                padding: 45px 28px;
+            }
+
+            .letter-content {
+                font-size: 20px;
+            }
+
+            .letter-paper h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+
+        <header>
+            <div class="eyebrow">A little something from my heart</div>
+            <h1>Love Letter ♡</h1>
+            <p>A letter that I've been wanting to give you.</p>
+        </header>
+
+        <section class="envelope-section">
+
+            <div class="envelope" id="envelope" onclick="openLetter()">
+                <div class="envelope-body"></div>
+                <div class="envelope-flap"></div>
+                <div class="seal">♡</div>
+            </div>
+
+            <div class="envelope-hint" id="hint">
+                Tap the envelope to open your letter ♡
+            </div>
+
+        </section>
+
+        <section class="letter-paper" id="letter">
+
+            <div class="letter-date">
+                A little letter, written with love
+            </div>
+
+            <h2>To My Favorite Person,</h2>
+
+            <div class="letter-content">
+
+                <p>
+                    Hai, sayang.
+                </p>
+
+                <p>
+                    Aku sebenarnya tidak selalu pandai mengungkapkan
+                    apa yang aku rasakan melalui kata-kata.
+                    Kadang ada begitu banyak hal yang ingin aku sampaikan,
+                    tetapi rasanya sulit untuk merangkainya menjadi kalimat
+                    yang tepat.
+                </p>
+
+                <p>
+                    Aku hanya ingin kamu tahu bahwa aku bersyukur
+                    karena bisa mengenalmu dan memiliki kesempatan
+                    untuk menghabiskan begitu banyak waktu bersamamu.
+                    Kehadiranmu membuat hari-hari biasa terasa
+                    sangat istimewa.
+                </p>
+
+                <p>
+                    Aku tidak berharap semuanya akan selalu sempurna.
+                    Kita mungkin akan menghadapi hari yang menyenangkan,
+                    hari yang melelahkan, bahkan hari ketika keadaan
+                    tidak berjalan sesuai keinginan.
+                    Namun, aku berharap kita selalu punya alasan
+                    untuk saling memahami dan menghargai dan tetap memiliki dan tidak pernah bosan dengan kata maaf
+                </p>
+
+                <p>
+                    Terima kasih sudah menjadi bagian dari hidupku.
+                    Terima kasih untuk setiap waktu, perhatian,
+                    dan kenangan yang sudah kita bagi bersama.
+                    maaf aku belum bisa membuatmu benar benar bahagia,
+                    tapi kuharap, kamu merasakan kebahagian seperti yang kurasakan karna hadirnya dirimu
+                </p>
+
+                <p>
+                    Aku tidak tahu akan seperti apa halaman-halaman
+                    berikutnya dalam cerita kita. Tapi aku berharap
+                    masih ada banyak cerita yang bisa kita tulis
+                    bersama setelah tahun ini.
+                </p>
+
+                <p>
+                    One thing I want you to remember:
+                    you are someone special to me,
+                    and I'm happy that our paths crossed.
+                </p>
+
+                <p>
+                    I love you, always. ♡
+                </p>
+
+            </div>
+
+            <div class="signature">
+                With all my love,<br>
+                Your favorite person, Boyfie ♡
+            </div>
+
+            <div class="letter-bottom">
+                ♡ &nbsp; ♡ &nbsp; ♡
+            </div>
+
+        </section>
+
+        <a href="index.html" class="back-button">
+            ← Back to Home
+        </a>
+
+        <footer>
+            Made with love, just for you ♡
+        </footer>
+
+    </div>
+
+    <script>
+        const envelope = document.getElementById("envelope");
+        const letter = document.getElementById("letter");
+        const hint = document.getElementById("hint");
+
+        function openLetter() {
+            envelope.classList.add("opened");
+            letter.classList.add("show");
+            hint.innerText = "A little piece of my heart, just for you ♡";
+
+            setTimeout(() => {
+                letter.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }, 300);
+        }
+
+        const heartContainer = document.getElementById("hearts");
+
+        function createHeart() {
+            const heart = document.createElement("span");
+
+            heart.classList.add("floating-heart");
+            heart.innerHTML = Math.random() > 0.5 ? "♡" : "♥";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (12 + Math.random() * 18) + "px";
+            heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+            heartContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 11000);
+        }
+
+        setInterval(createHeart, 1000);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Place for Us ♡</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        .background-music {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 17px;
+            background: rgba(255, 250, 252, 0.95);
+            border: 1px solid #eccbd8;
+            border-radius: 35px;
+            box-shadow: 0 5px 20px rgba(180, 110, 140, 0.15);
+            color: #a76580;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .background-music button {
+            border: none;
+            background: #d88ba8;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .background-music button:hover {
+            background: #bd6f90;
+            transform: scale(1.05);
+        }
+
+        .music-info {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .music-info strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .background-music input {
+            width: 65px;
+            accent-color: #d88ba8;
+            cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+            .background-music {
+                bottom: 12px;
+                right: 12px;
+                padding: 9px 12px;
+                gap: 9px;
+            }
+
+            .background-music input {
+                width: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND DECORATION -->
+    <div class="background-decoration">
+        <span class="deco deco-one">♡</span>
+        <span class="deco deco-two">✿</span>
+        <span class="deco deco-three">♡</span>
+        <span class="deco deco-four">✿</span>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="index.html" class="logo" data-page>
+            A Little Place <span>for Us</span> ♡
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html" class="active" data-page>Home</a>
+            <a href="memories.html" data-page>Memories</a>
+            <a href="our-2026.html" data-page>Our 2026</a>
+            <a href="letter.html" data-page>Love Letter</a>
+            <a href="secret.html">Secret</a>
+        </div>
+    </nav>
+
+    <!-- KONTEN HALAMAN -->
+    <div id="page-content">
+
+        <!-- HERO -->
+        <main class="hero">
+
+            <div class="hero-content">
+
+                <div class="small-label">
+                    <span>✿</span>
+                    A LITTLE WORLD MADE FOR YOU
+                    <span>✿</span>
+                </div>
+
+                <h1>
+                    Hello, RIA <br>
+                    <span>my favorite person</span>
+                </h1>
+
+                <p class="hero-description">
+                    I made this little place to keep our memories,
+                    our stories, and all the little things that
+                    make my days more beautiful.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="our-2026.html" class="primary-button" data-page>
+                        Explore Our Story <span>♡</span>
+                    </a>
+
+                    <a href="letter.html" class="secondary-button" data-page>
+                        A Letter for You
+                    </a>
+                </div>
+
+                <div class="handwritten">
+                    "Every little moment with you means something."
+                </div>
+
+            </div>
+
+            <!-- DECORATIVE CARD -->
+            <div class="hero-visual">
+
+                <div class="photo-frame">
+                    <div class="photo-placeholder">
+                        <span class="photo-heart">♡</span>
+                        <p>Your favorite photo goes here</p>
+                        <small>Our little memory</small>
+                    </div>
+
+                    <div class="photo-caption">
+                        <span>you & me</span>
+                        <span>♡</span>
+                    </div>
+                </div>
+
+                <div class="floating-note note-one">
+                    made with love ♡
+                </div>
+
+                <div class="floating-note note-two">
+                    just for you
+                </div>
+
+                <div class="visual-heart">♥</div>
+
+            </div>
+
+        </main>
+
+        <!-- BOTTOM MESSAGE -->
+        <section class="bottom-message">
+            <div class="message-line"></div>
+
+            <p>
+                Some places are special because of the memories
+                we make in them.
+            </p>
+
+            <span>And this one is all about us. ♡</span>
+
+            <div class="message-line"></div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Made with <span>♥</span> and a little bit of love.</p>
+            <small>© 2026 — A Little Place for Us</small>
+        </footer>
+
+    </div>
+
+    <!-- FLOATING HEARTS -->
+    <div id="hearts"></div>
+        >
+
+    </div>
+
+  
+
+    <!-- SCRIPTS -->
+    <script src="js/script.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/navigation.js"></script>
+
+</body>
+</html>

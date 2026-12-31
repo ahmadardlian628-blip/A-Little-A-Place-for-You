@@ -1,0 +1,305 @@
+```css
+/* OUR 2026 PAGE */
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 10% 10%, #fff7fa 0, transparent 30%),
+        linear-gradient(135deg, #fff1f5, #ffe4ed, #fff5f8);
+    color: #704858;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: rgba(255, 250, 252, 0.8);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #bd5c80;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #946477;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #d8799b;
+}
+
+/* HERO */
+
+.our-page {
+    overflow: hidden;
+}
+
+.our-hero {
+    text-align: center;
+    padding: 95px 20px 65px;
+}
+
+.our-subtitle {
+    color: #c47b98;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.our-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.15;
+    font-weight: 500;
+    color: #a94f73;
+    margin: 22px 0;
+}
+
+.our-hero p {
+    color: #987184;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 470px;
+    margin: auto;
+}
+
+.our-divider {
+    margin: 30px 0 15px;
+    color: #dc91ac;
+    font-size: 23px;
+}
+
+.our-handwriting {
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    color: #c47796;
+}
+
+/* MONTH SECTION */
+
+.months-section {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 25px 30px 100px;
+}
+
+.months-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.months-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #a94f73;
+}
+
+.months-heading p {
+    font-size: 14px;
+    color: #a47c8c;
+}
+
+/* MONTH GRID */
+
+.months-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.month-card {
+    position: relative;
+    min-height: 190px;
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    color: #704858;
+
+    background: rgba(255, 253, 253, 0.78);
+    border: 1px solid rgba(231, 170, 192, 0.45);
+    border-radius: 22px;
+
+    box-shadow: 0 8px 25px rgba(190, 110, 143, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.month-card:hover {
+    transform: translateY(-8px);
+    background: #fffafd;
+    box-shadow: 0 15px 30px rgba(190, 110, 143, 0.17);
+}
+
+.month-number {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #d7a0b4;
+}
+
+.month-flower {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.month-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin: 5px 0;
+    color: #b65f81;
+}
+
+.month-card p {
+    font-size: 12px;
+    color: #a88a98;
+    margin: 5px 0;
+}
+
+.month-arrow {
+    position: absolute;
+    bottom: 15px;
+    right: 18px;
+    color: #d58aa6;
+    font-size: 18px;
+}
+
+/* ENDING */
+
+.our-ending {
+    text-align: center;
+    padding: 65px 20px 85px;
+    background: rgba(255, 248, 251, 0.65);
+}
+
+.our-ending > span:first-child {
+    font-size: 35px;
+    color: #d8799b;
+}
+
+.our-ending h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: #a94f73;
+}
+
+.our-ending p {
+    max-width: 420px;
+    margin: 15px auto 25px;
+    color: #987184;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.our-footer {
+    text-align: center;
+    padding: 25px;
+    color: #b28b9b;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 12px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .our-hero {
+        padding: 70px 20px 45px;
+    }
+
+    .our-hero h1 {
+        font-size: 43px;
+    }
+
+    .months-section {
+        padding: 20px 16px 70px;
+    }
+
+    .months-heading h2 {
+        font-size: 27px;
+    }
+
+    .months-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .month-card {
+        min-height: 165px;
+        padding: 20px 10px;
+        border-radius: 17px;
+    }
+
+    .month-card h3 {
+        font-size: 21px;
+    }
+
+    .month-card p {
+        font-size: 10px;
+    }
+
+    .month-flower {
+        font-size: 26px;
+    }
+
+    .our-ending {
+        padding: 55px 20px 70px;
+    }
+
+    .our-ending h2 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 360px) {
+    .months-grid {
+        gap: 10px;
+    }
+
+    .month-card {
+        min-height: 150px;
+    }
+
+    .month-card h3 {
+        font-size: 19px;
+    }
+}
+```

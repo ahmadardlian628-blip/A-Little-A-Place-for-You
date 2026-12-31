@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Memories | A Little Place for Us</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .memories-hero {
+            min-height: 75vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .memories-label {
+            color: #bd5c80;
+            letter-spacing: 3px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .memories-hero h1 {
+            margin-top: 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 7vw, 70px);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .memories-hero h1 span {
+            display: block;
+            color: #d8799b;
+            font-style: italic;
+        }
+
+        .memories-hero p {
+            max-width: 450px;
+            margin-top: 25px;
+            color: #a47c8c;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .memory-collection {
+            width: min(90%, 850px);
+            margin: 0 auto 100px;
+            padding: 40px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.65);
+            border: 1px solid white;
+            box-shadow: 0 15px 40px rgba(190,93,130,.12);
+            text-align: center;
+        }
+
+        .memory-collection .collection-icon {
+            font-size: 45px;
+            color: #d8799b;
+        }
+
+        .memory-collection h2 {
+            margin-top: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 500;
+        }
+
+        .memory-collection p {
+            margin: 15px auto 25px;
+            max-width: 450px;
+            color: #a47c8c;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .collection-button {
+            display: inline-block;
+            padding: 14px 25px;
+            color: white;
+            background: linear-gradient(135deg, #efa9c0, #d8799b);
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .collection-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(190,93,130,.2);
+        }
+
+        /* MUSIC PLAYER */
+        .background-music {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 17px;
+            background: rgba(255, 250, 252, 0.95);
+            border: 1px solid #eccbd8;
+            border-radius: 35px;
+            box-shadow: 0 5px 20px rgba(180, 110, 140, 0.15);
+            color: #a76580;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .background-music button {
+            border: none;
+            background: #d88ba8;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .background-music button:hover {
+            background: #bd6f90;
+            transform: scale(1.05);
+        }
+
+        .music-info {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .music-info strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .background-music input {
+            width: 65px;
+            accent-color: #d88ba8;
+            cursor: pointer;
+        }
+
+        @media(max-width: 600px) {
+            .memories-hero {
+                min-height: 65vh;
+                padding: 60px 25px;
+            }
+
+            .memory-collection {
+                padding: 30px 20px;
+                margin-bottom: 70px;
+            }
+
+            .memory-collection h2 {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .background-music {
+                bottom: 12px;
+                right: 12px;
+                padding: 9px 12px;
+                gap: 9px;
+            }
+
+            .background-music input {
+                width: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            A Little Place <span>for Us</span> ♡
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="memories.html" class="active">Memories</a>
+            <a href="our-2026.html">Our 2026</a>
+            <a href="letter.html">Love Letter</a>
+            <a href="secret.html">Secret</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="memories-hero">
+            <span class="memories-label">
+                ♡ A COLLECTION OF OUR LITTLE MOMENTS ♡
+            </span>
+
+            <h1>
+                Memories
+                <span>of Us.</span>
+            </h1>
+
+            <p>
+                Some moments may pass, some days may fade,
+                but I hope we never forget all the little
+                memories that brought us here.
+            </p>
+
+            <div class="handwritten">
+                A little place to remember everything. ♡
+            </div>
+        </section>
+
+        <section class="memory-collection">
+
+            <div class="collection-icon">♡</div>
+
+            <h2>Our Story in 2026</h2>
+
+            <p>
+                From March to December, ten months filled
+                with stories, laughter, unexpected moments,
+                and memories that I want to keep forever.
+            </p>
+
+            <a href="our-2026.html" class="collection-button">
+                Open Our 2026 Album ♡
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with <span>♥</span> for someone special.</p>
+        <small>© 2026 — A Little Place for Us</small>
+    </footer>
+
+
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="backgroundAudio" preload="auto">
+        <source src="asset/music/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC SCRIPT -->
+    <script src="js/music.js"></script>
+
+</body>
+</html>

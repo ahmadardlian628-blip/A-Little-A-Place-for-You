@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our April ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #fce1eb, #fff7f9);
+    color: #765363;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 75px 20px 45px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #bd8298;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 9vw, 76px);
+    color: #ad6681;
+    font-weight: 500;
+}
+
+.subtitle {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #a77c8d;
+}
+
+.heart {
+    color: #d88ca6;
+    font-size: 25px;
+    margin-top: 18px;
+}
+
+.intro {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+    line-height: 2;
+    font-size: 14px;
+    color: #927080;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: #ad6681;
+    margin-bottom: 30px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 65px;
+}
+
+.photo-card {
+    background: rgba(255,255,255,0.75);
+    padding: 11px;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(160,90,120,0.10);
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-6px);
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 11px;
+    background: #f5cfdd;
+    cursor: pointer;
+}
+
+.caption {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #a66e83;
+    font-size: 14px;
+    padding: 14px 3px 5px;
+}
+
+.story {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    padding: 38px 35px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.65);
+    box-shadow: 0 8px 25px rgba(160,90,120,0.07);
+    text-align: center;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.story h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ad6681;
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.quote {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #b47b91;
+    font-size: 20px;
+    padding: 15px 20px 65px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 55px;
+}
+
+.nav-button {
+    display: inline-block;
+    text-decoration: none;
+    color: #a96882;
+    border: 1px solid #dba7ba;
+    border-radius: 30px;
+    padding: 12px 22px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: #d88ca6;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #bd899c;
+    font-size: 12px;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(40,20,30,0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    header {
+        padding-top: 55px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 22px;
+    }
+
+    .photo-card img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .story {
+        padding: 28px 22px;
+    }
+
+    .nav-button {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="eyebrow">A Little Place for Us</div>
+    <h1>April ♡</h1>
+    <p class="subtitle">A month filled with little memories.</p>
+    <div class="heart">♡</div>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        April menjadi satu lagi bagian dari cerita kita.
+        Ada banyak hal sederhana yang mungkin terlihat biasa,
+        tetapi setiap momen bersamamu selalu punya arti tersendiri.
+        Aku ingin menyimpan semuanya di sini, agar suatu hari
+        nanti kita bisa melihat kembali perjalanan ini.
+    </section>
+
+    <h2 class="section-title">Our Little Moments</h2>
+
+    <section class="photo-grid">
+
+        <div class="photo-card">
+            <img src="../asset/images/2026/april-1.jpg"
+                 alt="Our April memory"
+                 onclick="openPhoto(this.src)">
+            <p class="caption">A lovely moment ♡</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="../asset/images/2026/april-2.jpg"
+                 alt="Our special moment"
+                 onclick="openPhoto(this.src)">
+            <p class="caption">Just you and me</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="../asset/images/2026/april-3.jpg"
+                 alt="Another April memory"
+                 onclick="openPhoto(this.src)">
+            <p class="caption">One to remember</p>
+        </div>
+
+    </section>
+
+    <section class="story">
+        <h2>A Chapter of Us</h2>
+
+        <p>
+            Aku mungkin tidak selalu mengingat setiap detail
+            dari hari-hari yang telah kita lewati. Namun, aku tahu
+            bahwa setiap waktu yang kita habiskan bersama
+            adalah bagian dari sesuatu yang ingin terus aku kenang.
+        </p>
+
+        <br>
+
+        <p>
+            Terima kasih sudah hadir dan menjadi bagian
+            dari hari-hariku. Semoga masih banyak cerita indah
+            yang bisa kita tulis bersama setelah April ini.
+        </p>
+    </section>
+
+    <div class="quote">
+        "The little moments become the biggest memories."
+    </div>
+
+    <nav class="navigation">
+        <a href="march.html" class="nav-button">← March</a>
+        <a href="../our-2026.html" class="nav-button">All Memories</a>
+        <a href="may.html" class="nav-button">May →</a>
+    </nav>
+
+</main>
+
+<footer>
+    Made with love, just for you ♡
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+    <span class="close">&times;</span>
+    <img id="lightbox-image" src="" alt="Expanded memory">
+</div>
+
+<script>
+function openPhoto(src) {
+    document.getElementById("lightbox-image").src = src;
+    document.getElementById("lightbox").classList.add("active");
+}
+
+function closePhoto() {
+    document.getElementById("lightbox").classList.remove("active");
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closePhoto();
+    }
+});
+</script>
+
+</body>
+</html>
